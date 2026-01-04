@@ -1,0 +1,451 @@
+<!DOCTYPE html> 
+ <html lang="zh-CN"> 
+ <head> 
+     <meta charset="UTF-8"> 
+     <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+     <title>LECHAO PARTY-K | 设计汇报</title> 
+     <style> 
+         :root { 
+             --neon-blue: #00faac; /* 稍微调整了颜色，更接近您图片的青色 */ 
+             --neon-pink: #d500f9; 
+             --bg-black: #050505; 
+         } 
+         body { margin: 0; background: var(--bg-black); color: #fff; font-family: 'Arial', sans-serif; overflow-x: hidden; } 
+         
+         /* 封面全屏 */ 
+         .hero { 
+             height: 100vh; 
+             display: flex; 
+             flex-direction: column; 
+             justify-content: center; 
+             align-items: center; 
+             background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('Enscape_2025-12-05-22-37-15_Enscape 场景 4.png') no-repeat center center/cover; 
+             border-bottom: 2px solid var(--neon-blue); 
+         } 
+         
+         .title { font-size: 5rem; font-weight: 900; letter-spacing: 10px; color: #fff; text-shadow: 0 0 20px var(--neon-blue); } 
+         .subtitle { font-size: 1.5rem; color: var(--neon-blue); letter-spacing: 5px; margin-top: 10px; } 
+
+         .container { max-width: 1000px; margin: 0 auto; padding: 50px 20px; } 
+         
+         /* 网格布局 */
+         .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; margin-bottom: 80px; }
+         
+         .gallery-item { 
+             position: relative; 
+             border: 2px solid var(--neon-blue); 
+             padding: 15px; 
+             background: rgba(0, 250, 172, 0.05); 
+             cursor: pointer; 
+             transition: all 0.3s ease; 
+             overflow: hidden; 
+         }
+         
+         .gallery-item:hover { 
+             transform: translateY(-5px); 
+             box-shadow: 0 10px 30px rgba(0, 250, 172, 0.2); 
+             border-color: var(--neon-pink); 
+         }
+         
+         .gallery-item img {
+             width: 100%;
+             display: block;
+             filter: brightness(1) contrast(1.1);
+             border: 1px solid rgba(213, 0, 249, 0.3);
+             transition: all 0.3s ease;
+         }
+         
+         .gallery-item:hover img {
+             transform: scale(1.02);
+             filter: brightness(1.05) contrast(1.15);
+         }
+         
+         /* 弹窗样式 */
+         .modal {
+             display: none;
+             position: fixed;
+             z-index: 1000;
+             left: 0;
+             top: 0;
+             width: 100%;
+             height: 100%;
+             background-color: rgba(0, 0, 0, 0.9);
+             overflow: auto;
+             animation: fadeIn 0.3s ease;
+         }
+         
+         @keyframes fadeIn {
+             from { opacity: 0; }
+             to { opacity: 1; }
+         }
+         
+         .modal-content {
+             background-color: var(--bg-black);
+             margin: 3% auto;
+             padding: 30px;
+             border: 2px solid var(--neon-blue);
+             width: 95%;
+             max-width: 1600px;
+             display: flex;
+             gap: 50px;
+             align-items: flex-start;
+             animation: slideIn 0.3s ease;
+         }
+         
+         @keyframes slideIn {
+             from { transform: translateY(-50px); opacity: 0; }
+             to { transform: translateY(0); opacity: 1; }
+         }
+         
+         .modal-image {
+             flex: 2;
+             max-width: 1000px;
+         }
+         
+         .modal-image img {
+             width: 100%;
+             display: block;
+             border: 1px solid var(--neon-pink);
+             filter: brightness(1) contrast(1.1);
+         }
+         
+         .modal-text {
+             flex: 1;
+             min-width: 400px;
+             font-size: 1.1rem;
+         }
+         
+         .modal-text h2 {
+             color: var(--neon-blue);
+             border-left: 5px solid var(--neon-pink);
+             padding-left: 15px;
+             text-transform: uppercase;
+             font-size: 1.8rem;
+             margin-bottom: 20px;
+         }
+         
+         .modal-text p {
+             line-height: 1.8;
+             color: #ccc;
+             font-size: 1.1rem;
+             margin-bottom: 15px;
+         }
+         
+         .modal-text .detail {
+             color: #aaa;
+             font-size: 1rem;
+             line-height: 1.7;
+             margin-top: 20px;
+         }
+         
+         .close {
+             color: var(--neon-blue);
+             float: right;
+             font-size: 28px;
+             font-weight: bold;
+             cursor: pointer;
+             transition: color 0.3s ease;
+             position: absolute;
+             top: 15px;
+             right: 25px;
+             z-index: 1001;
+         }
+         
+         .close:hover {
+             color: var(--neon-pink);
+         }
+         
+         /* 手机适配 */
+         @media(max-width: 1024px) {
+             .modal-content {
+                 flex-direction: column;
+                 align-items: center;
+                 gap: 30px;
+                 padding: 20px;
+             }
+             
+             .modal-image {
+                 width: 100%;
+                 max-width: 100%;
+             }
+             
+             .modal-text {
+                 width: 100%;
+             }
+         }
+         
+         @media(max-width: 768px) {
+             .gallery {
+                 grid-template-columns: 1fr;
+                 gap: 20px;
+             }
+             
+             .gallery-item {
+                 padding: 10px;
+             }
+             
+             .modal-content {
+                 margin: 10% auto;
+                 width: 95%;
+                 padding: 15px;
+             }
+         } 
+         
+         /* 手机适配 */ 
+         @media(max-width: 768px) { 
+             .title { font-size: 3rem; } 
+             .section { flex-direction: column !important; } 
+         } 
+     </style> 
+ </head> 
+ <body> 
+
+     <!-- 封面区域 --> 
+     <div class="hero"> 
+         <div class="title">LECHAO</div> 
+         <div class="subtitle">CYBERPUNK PARTY SPACE</div> 
+     </div> 
+
+     <div class="container"> 
+         <!-- 图片画廊 -->
+         <div class="gallery">
+             <!-- 第1张图片 -->
+             <div class="gallery-item" data-index="0">
+                 <img src="Enscape_2025-12-05-22-37-15_Enscape 场景 4.png" alt="初始设计">
+             </div>
+             
+             <!-- 第2张图片 -->
+             <div class="gallery-item" data-index="1">
+                 <img src="Enscape_2025-12-06-12-52-03_场景号3.png" alt="空间布局">
+             </div>
+             
+             <!-- 第3张图片 -->
+             <div class="gallery-item" data-index="2">
+                 <img src="Enscape_2025-12-06-12-52-03_场景号4.png" alt="细节设计">
+             </div>
+             
+             <!-- 第4张图片 -->
+             <div class="gallery-item" data-index="3">
+                 <img src="Enscape_2025-12-06-12-52-03_场景号6.png" alt="灯光效果">
+             </div>
+             
+             <!-- 第5张图片 -->
+             <div class="gallery-item" data-index="4">
+                 <img src="Enscape_2025-12-06-12-52-03_场景号7.png" alt="几何结构">
+             </div>
+             
+             <!-- 第6张图片 -->
+             <div class="gallery-item" data-index="5">
+                 <img src="Enscape_2025-12-06-12-52-03_场景号8.png" alt="沉浸体验">
+             </div>
+             
+             <!-- 第7张图片 -->
+             <div class="gallery-item" data-index="6">
+                 <img src="Enscape_2025-12-06-12-52-03_场景号9.png" alt="未来科技">
+             </div>
+             
+             <!-- 第8张图片 -->
+             <div class="gallery-item" data-index="7">
+                 <img src="Enscape_2025-12-06-16-14-16_场景号14.png" alt="空间延伸">
+             </div>
+             
+             <!-- 第9张图片 -->
+             <div class="gallery-item" data-index="8">
+                 <img src="Enscape_2025-12-06-21-59-50.png" alt="夜间氛围">
+             </div>
+             
+             <!-- 第10张图片 -->
+             <div class="gallery-item" data-index="9">
+                 <img src="Enscape_2025-12-06-22-04-59.png" alt="最终效果">
+             </div>
+         </div>
+     </div>
+     
+     <!-- 弹窗模态框 -->
+     <div id="modal" class="modal">
+         <div class="modal-content">
+             <span class="close">&times;</span>
+             <div class="modal-image">
+                 <img id="modal-img" src="" alt="">
+             </div>
+             <div class="modal-text">
+                 <h2 id="modal-title"></h2>
+                 <p id="modal-description"></p>
+                 <div id="modal-detail" class="detail"></div>
+             </div>
+         </div>
+     </div>
+     
+     <!-- JavaScript交互代码 -->
+     <script>
+         // 图片数据 - 包含标题、描述和设计要点
+         const galleryData = [
+             {
+                 title: "01. 初始设计",
+                 description: "赛博朋克风格的核心设计，展现了数字奇境的初步构想，特隆风格线条与六边形能量装置的完美结合。",
+                 details: [
+                     "采用高对比度的青色霓虹线条勾勒空间轮廓",
+                     "中央六边形能量装置作为视觉焦点",
+                     "深色背景与霓虹色彩形成强烈对比",
+                     "初步建立空间的未来感与科技感"
+                 ]
+             },
+             {
+                 title: "02. 空间布局",
+                 description: "展现了派对空间的整体布局，利用黑色高反光镜面材质创造深邃的视觉效果，营造无限时空隧道感。",
+                 details: [
+                     "开放式空间布局，增强社交互动性",
+                     "黑色高反光镜面材质拉伸视觉空间",
+                     "多层次的灯光设计，营造深度感",
+                     "几何形状的家具与装饰元素",
+                     "流畅的动线设计，优化用户体验"
+                 ]
+             },
+             {
+                 title: "03. 细节设计",
+                 description: "深入展示了空间的细节设计，霓虹灯光效果与几何图形的结合，打造出极具未来感的娱乐空间。",
+                 details: [
+                     "墙面六边形图案与中央能量装置呼应",
+                     "定制化的霓虹灯光系统，可调节色彩与亮度",
+                     "金属质感的装饰线条，增强科技感",
+                     "隐藏式音响系统，提供沉浸式音效体验",
+                     "防滑耐磨的地面材质，适合派对场景"
+                 ]
+             },
+             {
+                 title: "04. 灯光效果",
+                 description: "重点展示了霓虹灯光效果，青色与粉色的对比营造出强烈的赛博朋克氛围，增强了空间的沉浸感。",
+                 details: [
+                     "主色调采用青色与粉色的互补色搭配",
+                     "动态灯光效果，随音乐节奏变化",
+                     "分层照明设计，营造丰富的光影层次",
+                     "点光源与线光源结合，增强空间立体感",
+                     "灯光控制系统支持多种场景模式切换"
+                 ]
+             },
+             {
+                 title: "05. 几何结构",
+                 description: "展现了空间中的几何结构设计，六边形核心能量装置与线条的组合，创造出极具科技感的视觉效果。",
+                 details: [
+                     "以六边形为核心设计语言，贯穿整个空间",
+                     "几何线条与曲面的结合，增加设计张力",
+                     "模块化的结构设计，便于后期维护与更新",
+                     "结构与功能的完美融合，既美观又实用",
+                     "强化空间的科技感与未来感"
+                 ]
+             },
+             {
+                 title: "06. 沉浸体验",
+                 description: "展示了沉浸式娱乐体验的设计，通过灯光、材质和空间布局的结合，打造出脱离现实的数字奇境。",
+                 details: [
+                     "360度环绕式灯光系统，营造全方位沉浸感",
+                     "交互式装置，增强用户参与感",
+                     "音效与视觉效果的同步设计",
+                     "舒适的座椅布局，适合长时间停留",
+                     "精心设计的视觉引导，引导用户探索空间"
+                 ]
+             },
+             {
+                 title: "07. 未来科技",
+                 description: "重点展现了未来科技元素的设计，高对比度的线条与霓虹灯光，营造出强烈的赛博朋克科技感。",
+                 details: [
+                     "集成式科技控制面板，展现未来交互方式",
+                     "悬浮式设计元素，突破传统空间限制",
+                     "全息投影技术的应用场景预留",
+                     "智能照明系统，根据环境自动调节",
+                     "高科技材质的运用，增强未来感"
+                 ]
+             },
+             {
+                 title: "08. 空间延伸",
+                 description: "展示了空间延伸的设计理念，通过镜面材质和灯光效果，在视觉上将空间无限延展，创造深邃的时空感。",
+                 details: [
+                     "大面积镜面材质的运用，创造无限反射效果",
+                     "线性灯光与镜面的结合，增强空间纵深感",
+                     "渐变色彩设计，引导视觉向远处延伸",
+                     "巧妙的角度设计，避免镜面反射的视觉干扰",
+                     "营造出超越物理空间限制的视觉体验"
+                 ]
+             },
+             {
+                 title: "09. 夜间氛围",
+                 description: "展现了夜间灯光效果，霓虹色彩在黑暗中更加突出，营造出强烈的赛博朋克派对氛围。",
+                 details: [
+                     "夜间模式下的灯光强度与色彩调整",
+                     "动态灯光效果，增强派对氛围",
+                     "重点区域的强调照明，引导视线",
+                     "光影对比的强化，突出空间层次",
+                     "营造出神秘而充满活力的夜间派对环境"
+                 ]
+             },
+             {
+                 title: "10. 最终效果",
+                 description: "完整呈现了赛博朋克派对空间的最终设计效果，融合了所有设计元素，打造出极具沉浸感的数字奇境。",
+                 details: [
+                     "所有设计元素的完美融合与协调",
+                     "最终的色彩搭配与光影效果",
+                     "空间功能与美学设计的平衡",
+                     "沉浸式体验的完整呈现",
+                     "赛博朋克风格的极致表达"
+                 ]
+             }
+         ];
+         
+         // 获取DOM元素
+         const modal = document.getElementById("modal");
+         const modalImg = document.getElementById("modal-img");
+         const modalTitle = document.getElementById("modal-title");
+         const modalDescription = document.getElementById("modal-description");
+         const modalDetail = document.getElementById("modal-detail");
+         const closeBtn = document.querySelector(".close");
+         const galleryItems = document.querySelectorAll(".gallery-item");
+         
+         // 打开弹窗函数
+         function openModal(index) {
+             const data = galleryData[index];
+             const galleryItem = galleryItems[index];
+             const imgSrc = galleryItem.querySelector('img').src;
+             const imgAlt = galleryItem.querySelector('img').alt;
+             
+             // 设置弹窗内容
+             modalImg.src = imgSrc;
+             modalImg.alt = imgAlt;
+             modalTitle.textContent = data.title;
+             modalDescription.textContent = data.description;
+             
+             // 构建设计要点
+             let detailsHtml = "<strong>设计要点：</strong><br>";
+             data.details.forEach(detail => {
+                 detailsHtml += `- ${detail}<br>`;
+             });
+             modalDetail.innerHTML = detailsHtml;
+             
+             // 显示弹窗
+             modal.style.display = "block";
+         }
+         
+         // 关闭弹窗函数
+         function closeModal() {
+             modal.style.display = "none";
+         }
+         
+         // 点击图片打开弹窗
+         galleryItems.forEach(item => {
+             item.addEventListener("click", function() {
+                 const index = parseInt(this.getAttribute("data-index"));
+                 openModal(index);
+             });
+         });
+         
+         // 点击关闭按钮关闭弹窗
+         closeBtn.addEventListener("click", closeModal);
+         
+         // 点击弹窗外部关闭弹窗
+         window.addEventListener("click", function(event) {
+             if (event.target == modal) {
+                 closeModal();
+             }
+         });
+     </script>
+ </body> 
+ </html>
